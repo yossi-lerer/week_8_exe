@@ -20,6 +20,7 @@ def sql_query(query, data=(), commit=None, executemany=None, lastrowid=None):
       mycursor.execute(query, data)
     if commit:
       mydb.commit()
+    if lastrowid:
       return mycursor.lastrowid
     return mycursor.fetchall()
   finally:
@@ -41,9 +42,9 @@ category  VARCHAR(100) NOT NULL
     sql = "INSERT INTO students (name, author, price, stock, category) VALUES (%s, %s, %s, %s, %s)"
     val = [
             ("the easy way to stop smoking", "elen car", 50, 13, "sr"),
-            ("aery poter", "elen", 20, 13, "sr"),
-            ("what is your problem ", "mosh", 50, 13, "sr"),
-            ("stop maiking it", "yossi", 50, 13, "sr"),
-            ("become a software developer", "haim", 50, 13, "sr")
+            ("Clean Code", "elen", 20, 13, "sr"),
+            ("what is your problem ", "Robert Martin", 120, 8, "programming"),
+            ("The Hobbit", "J.R.R. Tolkien", 75.5, 3, "fiction"),
+            ("become a software developer", "haim", 50, 13, "programming")
           ]
     sql_query(sql, val, commit=True, executemany=True)
